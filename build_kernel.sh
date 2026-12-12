@@ -102,7 +102,18 @@ echo " [*] Initializing AnyKernel3 Workspace"
 echo "==========================================="
 rm -rf anykernel
 echo "[*] Cloning AnyKernel3..."
-git clone https://github.com/AstideLabs/AnyKernel3 -b master --single-branch --depth=1 anykernel
+AK3_REPO="https://github.com/osm0sis/AnyKernel3.git"
+AK3_BRANCH="master"
+
+if ! git clone --depth=1 --single-branch --branch "$AK3_BRANCH" "$AK3_REPO" anykernel; then
+    echo "[!] Failed to clone AnyKernel3 from $AK3_REPO ($AK3_BRANCH)"
+    exit 1
+fi
+
+if [ ! -f "anykernel/anykernel.sh" ]; then
+    echo "[!] Invalid AnyKernel3 checkout: anykernel/anykernel.sh not found"
+    exit 1
+fi
 echo "[+] AnyKernel3 cloned successfully."
 echo "==========================================="
 
