@@ -1501,15 +1501,15 @@ static void determine_initial_status(struct ln8000_info *info)
 static const struct of_device_id ln8000_dt_match[] = {
 	{
 		.compatible = "lionsemi,ln8000",
-		.data = (void *) LN_ROLE_STANDALONE
+		.data = (void *)(unsigned long)LN_ROLE_STANDALONE
 	},
 	{
 		.compatible = "lionsemi,ln8000-master",
-		.data = (void *) LN_ROLE_MASTER
+		.data = (void *)(unsigned long)LN_ROLE_MASTER
 	},
 	{
 		.compatible = "lionsemi,ln8000-slave",
-		.data = (void *) LN_ROLE_SLAVE
+		.data = (void *)(unsigned long)LN_ROLE_SLAVE
 	},
 	{ },
 };
@@ -1540,7 +1540,7 @@ static int ln8000_get_dev_role(struct i2c_client *client)
 
 	dev_info(&client->dev, "%s: matched to %s\n", __func__, of_id->compatible);
 
-	return (int)of_id->data;
+	return (int)(unsigned long)of_id->data;
 }
 
 static int ln8000_parse_dt(struct ln8000_info *info)
